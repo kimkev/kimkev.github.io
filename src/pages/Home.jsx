@@ -8,8 +8,10 @@ const Home = () => (
       <p className="hero-eyebrow">Web developer · Ontario, Canada</p>
       <h1>Kevin Kim</h1>
       <p className="hero-lead">
-        I build fast, accessible interfaces for the web. This site collects the small apps and games
-        I&apos;ve built to practice state, timing, and data handling.
+        I&apos;ve built software across web apps, mobile apps, and games, and the common thread is
+        that I like seeing things through to the end. I care about the details that make software
+        feel effortless: speed, clarity, and interfaces that stay out of the way. This site collects
+        what I&apos;ve built along the way.
       </p>
     </section>
 
