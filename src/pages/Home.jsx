@@ -19,33 +19,19 @@ const Home = () => (
       <h2 id="projects-heading">Selected work</h2>
       <ul className="project-grid">
         <li className="project-card">
-          <h3>
-            <Link to="/apps">Client-side web apps</Link>
-          </h3>
+          <h3>Browser mini-apps</h3>
           <p>
-            Four mini-games and two data experiments built with React and Chart.js. No backend, no
-            accounts, everything runs in the browser.
+            Four mini-games and two data experiments, all running in the browser with no backend.
           </p>
           <p className="project-tags">React · Vite · Chart.js</p>
           <Link className="project-link" to="/apps">
-            Browse six demos <span aria-hidden="true">→</span>
+            See the demos <span aria-hidden="true">→</span>
           </Link>
         </li>
 
         <li className="project-card">
-          <h3>
-            <a
-              href="https://play.google.com/store/apps/developer?id=kimkev"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Android apps on Google Play
-            </a>
-          </h3>
-          <p>
-            Two apps live on Google Play, designed and shipped solo. Offline-first storage and
-            in-app purchases.
-          </p>
+          <h3>Android apps</h3>
+          <p>Two solo-built apps on Google Play with offline-first storage and in-app purchases.</p>
           <p className="project-tags">Flutter · Offline-first · Play Billing</p>
           <a
             className="project-link"
@@ -53,19 +39,15 @@ const Home = () => (
             target="_blank"
             rel="noreferrer"
           >
-            Browse on Google Play <span aria-hidden="true">→</span>
+            See the apps <span aria-hidden="true">→</span>
           </a>
         </li>
 
         <li className="project-card">
-          <h3>
-            <a href="https://kimkev.itch.io/" target="_blank" rel="noreferrer">
-              Unity game projects
-            </a>
-          </h3>
+          <h3>Past Unity projects</h3>
           <p>
-            Four browser-playable 3D games from a game programming course, including a 3D platformer
-            and a racing capstone.
+            Four 3D games from a game programming course, including a 3D platformer and a racing
+            capstone.
           </p>
           <p className="project-tags">Unity · C# · WebGL</p>
           <a
@@ -74,7 +56,7 @@ const Home = () => (
             target="_blank"
             rel="noreferrer"
           >
-            Play on itch.io <span aria-hidden="true">→</span>
+            Play the games <span aria-hidden="true">→</span>
           </a>
         </li>
       </ul>
