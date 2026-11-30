@@ -6,12 +6,27 @@ import './TypingGame.css';
 
 const DURATIONS = [15, 30, 60];
 
-const pickPassage = () => PASSAGES[Math.floor(Math.random() * PASSAGES.length)];
+const pickPassage = (exclude) => {
+  const pool = PASSAGES.filter((item) => item !== exclude);
+  const source = pool.length ? pool : PASSAGES;
+  return source[Math.floor(Math.random() * source.length)];
+};
+
+const countWords = (text) => (text.trim() ? text.trim().split(/\s+/).length : 0);
+
+const countMatching = (typedText, targetText) => {
+  let matches = 0;
+  for (let index = 0; index < typedText.length; index += 1) {
+    if (typedText[index] === targetText[index]) matches += 1;
+  }
+  return matches;
+};
 
 const TypingGame = () => {
   const [duration, setDuration] = useState(30);
-  const [passage, setPassage] = useState(pickPassage);
+  const [passage, setPassage] = useState(() => pickPassage());
   const [typed, setTyped] = useState('');
+  const [completed, setCompleted] = useState({ chars: 0, correct: 0, words: 0 });
   const [timeLeft, setTimeLeft] = useState(duration);
   const [isRunning, setIsRunning] = useState(false);
   const inputRef = useRef(null);
@@ -39,12 +54,14 @@ const TypingGame = () => {
   const startGame = () => {
     setPassage(pickPassage());
     setTyped('');
+    setCompleted({ chars: 0, correct: 0, words: 0 });
     setTimeLeft(duration);
     setIsRunning(true);
   };
 
   const resetGame = () => {
     setTyped('');
+    setCompleted({ chars: 0, correct: 0, words: 0 });
     setTimeLeft(duration);
     setIsRunning(false);
   };
@@ -52,20 +69,45 @@ const TypingGame = () => {
   const changeDuration = (nextDuration) => {
     setDuration(nextDuration);
     setTyped('');
+    setCompleted({ chars: 0, correct: 0, words: 0 });
     setTimeLeft(nextDuration);
     setIsRunning(false);
   };
 
+  const handleTyping = (event) => {
+    if (finished) return;
+
+    let value = event.target.value;
+    let currentPassage = passage;
+    let nextCompleted = completed;
+
+    if (!isRunning) setIsRunning(true);
+
+    while (value.length >= currentPassage.length) {
+      nextCompleted = {
+        chars: nextCompleted.chars + currentPassage.length,
+        correct: nextCompleted.correct + countMatching(value, currentPassage),
+        words: nextCompleted.words + countWords(currentPassage),
+      };
+      value = value.slice(currentPassage.length);
+      currentPassage = pickPassage(currentPassage);
+    }
+
+    if (nextCompleted !== completed) {
+      setCompleted(nextCompleted);
+      setPassage(currentPassage);
+    }
+    setTyped(value);
+  };
+
   const elapsedSeconds = duration - timeLeft;
-  const wordsTyped = typed.trim() ? typed.trim().split(/\s+/).length : 0;
+  const wordsTyped = completed.words + countWords(typed);
   const wpm = elapsedSeconds > 0 ? Math.round(wordsTyped / (elapsedSeconds / 60)) : 0;
   const finished = timeLeft === 0;
 
-  let correctCharacters = 0;
-  for (let index = 0; index < typed.length; index += 1) {
-    if (typed[index] === passage[index]) correctCharacters += 1;
-  }
-  const accuracy = typed.length ? Math.round((correctCharacters / typed.length) * 100) : 100;
+  const typedCharacters = completed.chars + typed.length;
+  const correctCharacters = completed.correct + countMatching(typed, passage);
+  const accuracy = typedCharacters ? Math.round((correctCharacters / typedCharacters) * 100) : 100;
 
   return (
     <div className="container container-typinggame">
@@ -121,15 +163,13 @@ const TypingGame = () => {
         ref={inputRef}
         rows={2}
         value={typed}
-        onChange={(event) => {
-          if (!isRunning) return;
-          setTyped(event.target.value.slice(0, passage.length));
-        }}
-        disabled={!isRunning}
-        placeholder={isRunning ? '' : 'Press Start to begin'}
+        onChange={handleTyping}
+        disabled={finished}
+        placeholder={isRunning || typed ? '' : 'Start typing to begin'}
         aria-describedby="typing-passage"
         autoComplete="off"
         spellCheck="false"
+        autoFocus
       />
 
       {finished ? (
